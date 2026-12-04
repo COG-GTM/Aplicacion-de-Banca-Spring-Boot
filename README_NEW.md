@@ -38,7 +38,7 @@ for testing, and students studying enterprise Java application architecture.
 ### Prerequisites
 
 - Java 11 to 22 (JDK 23 and later fail to compile because Lombok does not run)
-- Maven 3.6+ (or use included Maven wrapper)
+- Maven 3.6.3+ (or use included Maven wrapper)
 - Any modern IDE (Spring Tool Suite, IntelliJ IDEA, Eclipse)
 
 ### Setup
