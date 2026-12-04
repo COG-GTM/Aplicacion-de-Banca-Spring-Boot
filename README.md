@@ -35,7 +35,8 @@ https://projectlombok.org/setup/eclipse
 
 ```
 
-To build and run from a terminal instead (Java 11+ and Maven on your `PATH`), from the project root:
+To build and run from a terminal instead (Java 11 to 21 and Maven on your `PATH`),
+from the project root:
 
 ```bash
 mvn clean install
@@ -50,7 +51,8 @@ or run the packaged jar: `java -jar target/bank-app-1.0.0.jar`
 
 ### Prerequisites
 
-* Java 11 (LTS) - OpenJDK 11 or later
+* Java 11 (LTS) - OpenJDK 11 to 21 (JDK 23 and later fail to compile: Lombok's annotation
+  processing is off by default there)
 * Spring Tool Suite 4 or similar IDE
 * [Maven](https://maven.apache.org/) - Dependency Management
 
