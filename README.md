@@ -44,7 +44,8 @@ mvn spring-boot:run
 
 or run the packaged jar: `java -jar target/bank-app-1.0.0.jar`
 
-4. Default port for the api is 8989, with context path `/bank-api` (so every URL starts with `http://localhost:8989/bank-api`)
+4. Default port for the api is 8989, with context path `/bank-api`
+   (so every URL starts with `http://localhost:8989/bank-api`)
 
 
 ### Prerequisites
