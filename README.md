@@ -37,7 +37,7 @@ https://projectlombok.org/setup/eclipse
 
 To build and run from a terminal instead (Java 11+ and Maven on your `PATH`), from the project root:
 
-```
+```bash
 mvn clean install
 mvn spring-boot:run
 ```
@@ -80,10 +80,12 @@ http://localhost:8989/bank-api/swagger-ui.html
 
 ## H2 In-Memory Database
 
-The database name is generated at each startup, so `jdbc:h2:mem:testdb` will not find the application's tables.
-Copy the JDBC URL from the startup log line `H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:<generated-id>'`,
+The database name is generated at each startup, so `jdbc:h2:mem:testdb` will not find the
+application's tables. Copy the JDBC URL from the startup log line
+`H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:<generated-id>'`,
 paste it into the console's JDBC URL field, and log in with user name `sa` and an empty password.
-If you intend to use a fixed or custom database name, define datasource properties (for example `spring.datasource.url`) in application.yml
+If you intend to use a fixed or custom database name, define datasource properties
+(for example `spring.datasource.url`) in application.yml
 
 ```
 http://localhost:8989/bank-api/h2-console/
