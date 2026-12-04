@@ -14,7 +14,8 @@ RESTful API to simulate simple banking operations.
 1. Checkout the project from GitHub
 
 ```
-git clone https://github.com/sbathina/BankApp
+git clone https://github.com/COG-GTM/Aplicacion-de-Banca-Spring-Boot
+cd Aplicacion-de-Banca-Spring-Boot
 
 ```
 2. Enable Lombok support on your IDE
@@ -33,14 +34,28 @@ https://projectlombok.org/setup/eclipse
 - If using STS, Run As Spring Boot App
 
 ```
-4. Default port for the api is 8989
+
+To build and run from a terminal instead (Maven 3.6.3+ on your `PATH`, and Java 11 to 21; if
+`JAVA_HOME` is set, Maven uses it instead of the `java` on your `PATH`, so point it at that JDK),
+from the project root:
+
+```bash
+mvn clean install
+mvn spring-boot:run
+```
+
+or run the packaged jar: `java -jar target/bank-app-1.0.0.jar`
+
+4. Default port for the api is 8989, with context path `/bank-api`
+   (so every URL starts with `http://localhost:8989/bank-api`)
 
 
 ### Prerequisites
 
-* Java 11 (LTS) - OpenJDK 11 or later
+* Java 11 (LTS) - OpenJDK 11 to 21, the range Spring Boot 2.7 supports (JDK 23 and later
+  fail to compile: Lombok's annotation processing is off by default there)
 * Spring Tool Suite 4 or similar IDE
-* [Maven](https://maven.apache.org/) - Dependency Management
+* [Maven](https://maven.apache.org/) 3.6.3 or later - Dependency Management
 
 ### Maven Dependencies
 
@@ -69,8 +84,12 @@ http://localhost:8989/bank-api/swagger-ui.html
 
 ## H2 In-Memory Database
 
-Make sure to use jdbc:h2:mem:testdb as your jdbc url. If you intend to you use custom database name, please
-define datasource properties in application.yml
+The database name is generated at each startup, so `jdbc:h2:mem:testdb` will not find the
+application's tables. Copy the JDBC URL from the startup log line
+`H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:<generated-id>'`,
+paste it into the console's JDBC URL field, and log in with user name `sa` and an empty password.
+If you intend to use a fixed or custom database name, define datasource properties
+(for example `spring.datasource.url`) in application.yml
 
 ```
 http://localhost:8989/bank-api/h2-console/

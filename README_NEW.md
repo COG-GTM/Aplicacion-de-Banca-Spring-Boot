@@ -37,15 +37,16 @@ for testing, and students studying enterprise Java application architecture.
 
 ### Prerequisites
 
-- Java 11 or higher
-- Maven 3.6+ (or use included Maven wrapper)
+- Java 11 to 21, the range Spring Boot 2.7 supports (JDK 23 and later fail to compile)
+- Maven 3.6.3+, or the included wrapper: use `./mvnw` (`.\mvnw.cmd` on Windows) wherever
+  this guide says `mvn`
 - Any modern IDE (Spring Tool Suite, IntelliJ IDEA, Eclipse)
 
 ### Setup
 
 ```bash
-$ git clone https://github.com/COG-GTM/java-migration-8-11.git
-$ cd java-migration-8-11
+$ git clone https://github.com/COG-GTM/Aplicacion-de-Banca-Spring-Boot.git
+$ cd Aplicacion-de-Banca-Spring-Boot
 $ mvn clean install
 $ mvn spring-boot:run
 ```
@@ -59,7 +60,8 @@ $ curl -u bankapp:changeit -i http://localhost:8989/bank-api/actuator/health
 # Access Swagger documentation
 $ open http://localhost:8989/bank-api/swagger-ui.html
 
-# Access H2 database console (use JDBC URL: jdbc:h2:mem:testdb)
+# Access H2 database console (user sa, empty password; copy the JDBC URL
+# jdbc:h2:mem:<generated-id> from the startup log line 'Database available at')
 $ open http://localhost:8989/bank-api/h2-console/
 ```
 
@@ -72,7 +74,7 @@ $ open http://localhost:8989/bank-api/h2-console/
 | spring.security.user.name | No | bankapp | Basic auth username |
 | spring.security.user.password | No | changeit | Basic auth password |
 | spring.h2.console.enabled | No | true | Enable H2 database console |
-| spring.datasource.url | No | jdbc:h2:mem:testdb | H2 database connection URL |
+| spring.datasource.url | No | `jdbc:h2:mem:<generated-id>` | H2 URL, printed in the startup log |
 
 **Configuration Files**:
 
