@@ -44,8 +44,8 @@ for testing, and students studying enterprise Java application architecture.
 ### Setup
 
 ```bash
-$ git clone https://github.com/COG-GTM/java-migration-8-11.git
-$ cd java-migration-8-11
+$ git clone https://github.com/COG-GTM/Aplicacion-de-Banca-Spring-Boot.git
+$ cd Aplicacion-de-Banca-Spring-Boot
 $ mvn clean install
 $ mvn spring-boot:run
 ```
