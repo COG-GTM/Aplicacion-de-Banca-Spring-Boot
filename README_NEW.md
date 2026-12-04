@@ -38,7 +38,8 @@ for testing, and students studying enterprise Java application architecture.
 ### Prerequisites
 
 - Java 11 to 21, the range Spring Boot 2.7 supports (JDK 23 and later fail to compile)
-- Maven 3.6.3+ (or use included Maven wrapper)
+- Maven 3.6.3+, or the included wrapper: use `./mvnw` (`mvnw.cmd` on Windows) wherever
+  this guide says `mvn`
 - Any modern IDE (Spring Tool Suite, IntelliJ IDEA, Eclipse)
 
 ### Setup
