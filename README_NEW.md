@@ -59,7 +59,8 @@ $ curl -u bankapp:changeit -i http://localhost:8989/bank-api/actuator/health
 # Access Swagger documentation
 $ open http://localhost:8989/bank-api/swagger-ui.html
 
-# Access H2 database console (use JDBC URL: jdbc:h2:mem:testdb)
+# Access H2 database console (user sa, empty password; copy the JDBC URL
+# jdbc:h2:mem:<generated-id> from the startup log line 'Database available at')
 $ open http://localhost:8989/bank-api/h2-console/
 ```
 
@@ -72,7 +73,7 @@ $ open http://localhost:8989/bank-api/h2-console/
 | spring.security.user.name | No | bankapp | Basic auth username |
 | spring.security.user.password | No | changeit | Basic auth password |
 | spring.h2.console.enabled | No | true | Enable H2 database console |
-| spring.datasource.url | No | jdbc:h2:mem:testdb | H2 database connection URL |
+| spring.datasource.url | No | jdbc:h2:mem:<generated-id> | H2 URL, printed in the startup log |
 
 **Configuration Files**:
 
