@@ -73,7 +73,7 @@ $ open http://localhost:8989/bank-api/h2-console/
 | spring.security.user.name | No | bankapp | Basic auth username |
 | spring.security.user.password | No | changeit | Basic auth password |
 | spring.h2.console.enabled | No | true | Enable H2 database console |
-| spring.datasource.url | No | jdbc:h2:mem:<generated-id> | H2 URL, printed in the startup log |
+| spring.datasource.url | No | `jdbc:h2:mem:<generated-id>` | H2 URL, printed in the startup log |
 
 **Configuration Files**:
 
