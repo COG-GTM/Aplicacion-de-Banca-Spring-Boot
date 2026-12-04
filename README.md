@@ -35,8 +35,8 @@ https://projectlombok.org/setup/eclipse
 
 ```
 
-To build and run from a terminal instead (Maven 3.6.3+ on your `PATH`, and `JAVA_HOME` set to
-Java 11 to 21, since Maven uses `JAVA_HOME` rather than the `java` on your `PATH`),
+To build and run from a terminal instead (Maven 3.6.3+ on your `PATH`, and Java 11 to 21; if
+`JAVA_HOME` is set, Maven uses it instead of the `java` on your `PATH`, so point it at that JDK),
 from the project root:
 
 ```bash
