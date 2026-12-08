@@ -84,7 +84,7 @@ http://localhost:8989/bank-api/h2-console/
 2. Browse to <project-root>/src/test/resources to find sample requests to add customer and accounts. Paste a file's contents as the request body:
 
    - `AddCustomer_<customerNumber>.json`: `POST /customers/add`
-   - `addAccountInformation<accountNumber>_Customer<customerNumber>.json`: `POST /accounts/add/{customerNumber}`, with the customer number from the file name (add that customer first)
+   - `addAccountInformation<accountNumber>_Customer<customerNumber>.json`: `POST /accounts/add/{customerNumber}`, with the customer number from the file name (add that customer first; this currently returns HTTP 500, see the known issue below)
 
 > **Known issue:** in the current code, a customer added with `POST /customers/add` cannot be loaded again. After
 > any customer is added, `GET /customers/all` returns HTTP 500, and so do `GET`/`PUT`/`DELETE /customers/{customerNumber}`,
