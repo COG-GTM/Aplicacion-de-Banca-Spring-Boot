@@ -86,11 +86,11 @@ http://localhost:8989/bank-api/h2-console/
    - `AddCustomer_<customerNumber>.json`: `POST /customers/add`
    - `addAccountInformation<accountNumber>_Customer<customerNumber>.json`: `POST /accounts/add/{customerNumber}`, with the customer number from the file name (add that customer first)
 
-> **Known issue:** in the current code, once any customer has been added, `GET /customers/all`,
-> `GET`/`PUT`/`DELETE /customers/{customerNumber}`, `POST /accounts/add/{customerNumber}` and
-> `PUT /accounts/transfer/{customerNumber}` return HTTP 500 (`Unable to find com.coding.exercise.bankapp.model.Contact`
-> in the application log). Adding customers works, so only `POST /customers/add` can be exercised with the samples
-> until that is fixed in code. Restart the application to get an empty database again.
+> **Known issue:** in the current code, a customer added with `POST /customers/add` cannot be loaded again. After
+> any customer is added, `GET /customers/all` returns HTTP 500, and so do `GET`/`PUT`/`DELETE /customers/{customerNumber}`,
+> `POST /accounts/add/{customerNumber}` and `PUT /accounts/transfer/{customerNumber}` for an added customer
+> (`Unable to find com.coding.exercise.bankapp.model.Contact` in the application log). Until that is fixed in code,
+> only `POST /customers/add` can be exercised with the samples. Restart the application to get an empty database again.
 
 
 ## Migration Notes
