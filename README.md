@@ -79,9 +79,18 @@ http://localhost:8989/bank-api/h2-console/
 
 ## Testing the Bank APP Rest Api
 
-1. Please use the Swagger url to perform CRUD operations. 
+1. Please use the Swagger url to perform CRUD operations: open `http://localhost:8989/bank-api/swagger-ui.html` (it redirects to `/bank-api/swagger-ui/index.html`) and use "Try it out" on an endpoint.
 
-2. Browse to <project-root>/src/test/resources to find sample requests to add customer and accounts.
+2. Browse to <project-root>/src/test/resources to find sample requests to add customer and accounts. Paste a file's contents as the request body:
+
+   - `AddCustomer_<customerNumber>.json`: `POST /customers/add`
+   - `addAccountInformation<accountNumber>_Customer<customerNumber>.json`: `POST /accounts/add/{customerNumber}`, with the customer number from the file name (add that customer first)
+
+> **Known issue:** in the current code, once any customer has been added, `GET /customers/all`,
+> `GET`/`PUT`/`DELETE /customers/{customerNumber}`, `POST /accounts/add/{customerNumber}` and
+> `PUT /accounts/transfer/{customerNumber}` return HTTP 500 (`Unable to find com.coding.exercise.bankapp.model.Contact`
+> in the application log). Adding customers works, so only `POST /customers/add` can be exercised with the samples
+> until that is fixed in code. Restart the application to get an empty database again.
 
 
 ## Migration Notes
