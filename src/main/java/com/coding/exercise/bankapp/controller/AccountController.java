@@ -2,6 +2,8 @@ package com.coding.exercise.bankapp.controller;
 
 import java.util.List;
 
+import javax.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.coding.exercise.bankapp.domain.AccountInformation;
+import com.coding.exercise.bankapp.domain.NewAccountRequest;
 import com.coding.exercise.bankapp.domain.TransactionDetails;
 import com.coding.exercise.bankapp.domain.TransferDetails;
 import com.coding.exercise.bankapp.service.BankingServiceImpl;
@@ -47,10 +49,10 @@ public class AccountController {
 			@ApiResponse(responseCode = "400", description = "Bad Request"),
 			@ApiResponse(responseCode = "500", description = "Internal Server Error") })
 
-	public ResponseEntity<Object> addNewAccount(@RequestBody AccountInformation accountInformation,
+	public ResponseEntity<Object> addNewAccount(@Valid @RequestBody NewAccountRequest newAccountRequest,
 			@PathVariable Long customerNumber) {
 
-		return bankingService.addNewAccount(accountInformation, customerNumber);
+		return bankingService.addNewAccount(newAccountRequest, customerNumber);
 	}
 
 	@PutMapping(path = "/transfer/{customerNumber}")
@@ -59,7 +61,7 @@ public class AccountController {
 			@ApiResponse(responseCode = "400", description = "Bad Request"),
 			@ApiResponse(responseCode = "500", description = "Internal Server Error") })
 
-	public ResponseEntity<Object> transferDetails(@RequestBody TransferDetails transferDetails,
+	public ResponseEntity<Object> transferDetails(@Valid @RequestBody TransferDetails transferDetails,
 			@PathVariable Long customerNumber) {
 
 		return bankingService.transferDetails(transferDetails, customerNumber);
