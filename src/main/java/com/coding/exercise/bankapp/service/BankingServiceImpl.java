@@ -258,6 +258,10 @@ public class BankingServiceImpl implements BankingService {
 			}
 
 			
+			if(transferDetails.getTransferAmount() == null || !(transferDetails.getTransferAmount() > 0)) {
+				return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Transfer amount must be positive.");
+			}
+			
 			// if not sufficient funds, return 400 Bad Request
 			if(fromAccountEntity.getAccountBalance() < transferDetails.getTransferAmount()) {
 				return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Insufficient Funds.");

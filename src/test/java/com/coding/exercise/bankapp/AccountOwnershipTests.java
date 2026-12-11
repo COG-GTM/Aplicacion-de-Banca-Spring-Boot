@@ -72,6 +72,17 @@ public class AccountOwnershipTests {
 	}
 
 	@Test
+	public void negativeTransferIsRejected() throws Exception {
+		mockMvc.perform(put("/accounts/transfer/1001")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("{\"fromAccountNumber\":3000,\"toAccountNumber\":3001,\"transferAmount\":-100}"))
+				.andExpect(status().isBadRequest());
+
+		assertBalance(3000L, 4352d);
+		assertBalance(3001L, 6150d);
+	}
+
+	@Test
 	public void claimingAnExistingAccountNumberIsRejected() throws Exception {
 		send(post("/accounts/add/1002"), "addAccountInformation3000_Customer1001.json", status().isConflict());
 
