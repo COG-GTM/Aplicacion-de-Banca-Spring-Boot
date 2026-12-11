@@ -12,6 +12,8 @@ import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.context.ApplicationContext;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT, properties = {
@@ -41,6 +43,14 @@ public class SecurityConfigTests {
 	public void apiAcceptsHttpBasicCredentials() {
 		assertEquals(HttpStatus.OK, restTemplate.withBasicAuth("bankapp", "test-password")
 				.getForEntity("/customers/all", String.class).getStatusCode());
+	}
+
+	@Test
+	public void formPostCannotBeTunneledToDelete() {
+		MultiValueMap<String, String> form = new LinkedMultiValueMap<>();
+		form.add("_method", "DELETE");
+		assertEquals(HttpStatus.METHOD_NOT_ALLOWED, restTemplate.withBasicAuth("bankapp", "test-password")
+				.postForEntity("/customers/1001", form, String.class).getStatusCode());
 	}
 
 	@Test

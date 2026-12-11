@@ -7,6 +7,10 @@ server.servlet.context-path: /bank-api
 spring.security.user.name: bankapp
 
 spring:
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: false
   h2:
     console:
       enabled: false
