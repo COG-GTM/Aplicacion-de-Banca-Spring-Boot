@@ -75,8 +75,8 @@ Every endpoint requires HTTP Basic authentication as user `bankapp`. Set the pas
 password and prints it at startup.
 
 ```
-export SPRING_SECURITY_USER_PASSWORD=<password>
-curl -u bankapp:$SPRING_SECURITY_USER_PASSWORD http://localhost:8989/bank-api/customers/all
+export SPRING_SECURITY_USER_PASSWORD='<password>'
+curl -u "bankapp:$SPRING_SECURITY_USER_PASSWORD" http://localhost:8989/bank-api/customers/all
 ```
 
 Transfers are only allowed between accounts that belong to the customer number in the request.
