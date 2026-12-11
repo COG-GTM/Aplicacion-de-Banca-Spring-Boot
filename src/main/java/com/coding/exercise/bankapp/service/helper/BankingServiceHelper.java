@@ -9,6 +9,7 @@ import com.coding.exercise.bankapp.domain.AddressDetails;
 import com.coding.exercise.bankapp.domain.BankInformation;
 import com.coding.exercise.bankapp.domain.ContactDetails;
 import com.coding.exercise.bankapp.domain.CustomerDetails;
+import com.coding.exercise.bankapp.domain.NewAccountRequest;
 import com.coding.exercise.bankapp.domain.TransactionDetails;
 import com.coding.exercise.bankapp.domain.TransferDetails;
 import com.coding.exercise.bankapp.model.Account;
@@ -59,14 +60,14 @@ public class BankingServiceHelper {
 				.build();
 	}
 	
-	public Account convertToAccountEntity(AccountInformation accInfo) {
+	public Account convertToAccountEntity(NewAccountRequest request) {
 		
 		return Account.builder()
-				.accountType(accInfo.getAccountType())
-				.accountBalance(accInfo.getAccountBalance())
-				.accountNumber(accInfo.getAccountNumber())
-				.accountStatus(accInfo.getAccountStatus())
-				.bankInformation(convertToBankInfoEntity(accInfo.getBankInformation()))
+				.accountType(request.getAccountType())
+				.accountBalance(0.0)
+				.accountNumber(request.getAccountNumber())
+				.accountStatus("Active")
+				.bankInformation(convertToBankInfoEntity(request.getBankInformation()))
 				.build();
 	}
 	

@@ -11,8 +11,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.coding.exercise.bankapp.domain.AccountInformation;
 import com.coding.exercise.bankapp.domain.CustomerDetails;
+import com.coding.exercise.bankapp.domain.NewAccountRequest;
 import com.coding.exercise.bankapp.domain.TransactionDetails;
 import com.coding.exercise.bankapp.domain.TransferDetails;
 import com.coding.exercise.bankapp.model.Account;
@@ -187,21 +187,23 @@ public class BankingServiceImpl implements BankingService {
 	/**
 	 * Create new account
 	 * 
-	 * @param accountInformation
+	 * @param newAccountRequest
 	 * @param customerNumber 
 	 * 
 	 * @return
 	 */
-	public ResponseEntity<Object> addNewAccount(AccountInformation accountInformation, Long customerNumber) {
+	public ResponseEntity<Object> addNewAccount(NewAccountRequest newAccountRequest, Long customerNumber) {
 		
 		Optional<Customer> customerEntityOpt = customerRepository.findByCustomerNumber(customerNumber);
 
 		if(customerEntityOpt.isPresent()) {
-			accountRepository.save(bankingServiceHelper.convertToAccountEntity(accountInformation));
+			Account account = bankingServiceHelper.convertToAccountEntity(newAccountRequest);
+			account.setCreateDateTime(new Date());
+			accountRepository.save(account);
 			
 			// Add an entry to the CustomerAccountXRef
 			custAccXRefRepository.save(CustomerAccountXRef.builder()
-					.accountNumber(accountInformation.getAccountNumber())
+					.accountNumber(newAccountRequest.getAccountNumber())
 					.customerNumber(customerNumber)
 					.build());
 			
@@ -218,6 +220,14 @@ public class BankingServiceImpl implements BankingService {
 	 * @return
 	 */
 	public ResponseEntity<Object> transferDetails(TransferDetails transferDetails, Long customerNumber) {
+		
+		Double transferAmount = transferDetails.getTransferAmount();
+		if(transferAmount == null || !Double.isFinite(transferAmount) || transferAmount <= 0) {
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Transfer amount must be a positive number.");
+		}
+		if(transferDetails.getFromAccountNumber() == null || transferDetails.getFromAccountNumber().equals(transferDetails.getToAccountNumber())) {
+			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("From and To accounts must be different.");
+		}
 		
 		List<Account> accountEntities = new ArrayList<>();
 		Account fromAccountEntity = null;
@@ -251,18 +261,18 @@ public class BankingServiceImpl implements BankingService {
 
 			
 			// if not sufficient funds, return 400 Bad Request
-			if(fromAccountEntity.getAccountBalance() < transferDetails.getTransferAmount()) {
+			if(fromAccountEntity.getAccountBalance() < transferAmount) {
 				return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Insufficient Funds.");
 			}
 			else {
 				synchronized (this) {
 					// update FROM ACCOUNT 
-					fromAccountEntity.setAccountBalance(fromAccountEntity.getAccountBalance() - transferDetails.getTransferAmount());
+					fromAccountEntity.setAccountBalance(fromAccountEntity.getAccountBalance() - transferAmount);
 					fromAccountEntity.setUpdateDateTime(new Date());
 					accountEntities.add(fromAccountEntity);
 					
 					// update TO ACCOUNT
-					toAccountEntity.setAccountBalance(toAccountEntity.getAccountBalance() + transferDetails.getTransferAmount());
+					toAccountEntity.setAccountBalance(toAccountEntity.getAccountBalance() + transferAmount);
 					toAccountEntity.setUpdateDateTime(new Date());
 					accountEntities.add(toAccountEntity);
 					
