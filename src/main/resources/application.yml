@@ -1,11 +1,12 @@
 server.port: 8989
 server.servlet.context-path: /bank-api
 
+# HTTP Basic user for the API. Supply the password through the
+# SPRING_SECURITY_USER_PASSWORD environment variable; if it is unset,
+# Spring Boot generates a random password and prints it at startup.
 spring.security.user.name: bankapp
-spring.security.user.password: changeit
 
-# Enabling H2 Console
 spring:
   h2:
     console:
-      enabled: true
+      enabled: false

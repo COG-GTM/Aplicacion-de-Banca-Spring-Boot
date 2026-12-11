@@ -158,12 +158,11 @@ public class BankingServiceImpl implements BankingService {
 		if(managedCustomerEntityOpt.isPresent()) {
 			Customer managedCustomerEntity = managedCustomerEntityOpt.get();
 			customerRepository.delete(managedCustomerEntity);
+			custAccXRefRepository.deleteByCustomerNumber(customerNumber);
 			return ResponseEntity.status(HttpStatus.OK).body("Success: Customer deleted.");
 		} else {
 			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Customer does not exist.");
 		}
-		
-		//TODO: Delete all customer entries from CustomerAccountXRef
 	}
 
 	/**
@@ -197,6 +196,9 @@ public class BankingServiceImpl implements BankingService {
 		Optional<Customer> customerEntityOpt = customerRepository.findByCustomerNumber(customerNumber);
 
 		if(customerEntityOpt.isPresent()) {
+			if(accountRepository.findByAccountNumber(accountInformation.getAccountNumber()).isPresent()) {
+				return ResponseEntity.status(HttpStatus.CONFLICT).body("Account Number " + accountInformation.getAccountNumber() + " already exists.");
+			}
 			accountRepository.save(bankingServiceHelper.convertToAccountEntity(accountInformation));
 			
 			// Add an entry to the CustomerAccountXRef
@@ -227,6 +229,12 @@ public class BankingServiceImpl implements BankingService {
 
 		// If customer is present
 		if(customerEntityOpt.isPresent()) {
+			
+			// both accounts must belong to the customer, 403 Forbidden otherwise
+			if(!custAccXRefRepository.findByCustomerNumberAndAccountNumber(customerNumber, transferDetails.getFromAccountNumber()).isPresent()
+					|| !custAccXRefRepository.findByCustomerNumberAndAccountNumber(customerNumber, transferDetails.getToAccountNumber()).isPresent()) {
+				return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Accounts must belong to Customer Number " + customerNumber + ".");
+			}
 			
 			// get FROM ACCOUNT info
 			Optional<Account> fromAccountEntityOpt = accountRepository.findByAccountNumber(transferDetails.getFromAccountNumber());
