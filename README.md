@@ -68,15 +68,22 @@ http://localhost:8989/bank-api/swagger-ui.html
 
 ```
 
+## Authentication
+
+Every endpoint requires HTTP Basic authentication as user `bankapp`. Set the password with the
+`SPRING_SECURITY_USER_PASSWORD` environment variable; if it is unset, Spring Boot generates a random
+password and prints it at startup.
+
+```
+export SPRING_SECURITY_USER_PASSWORD='<password>'
+curl -u "bankapp:$SPRING_SECURITY_USER_PASSWORD" http://localhost:8989/bank-api/customers/all
+```
+
+Transfers are only allowed between accounts that belong to the customer number in the request.
+
 ## H2 In-Memory Database
 
-Make sure to use jdbc:h2:mem:testdb as your jdbc url. If you intend to you use custom database name, please
-define datasource properties in application.yml
-
-```
-http://localhost:8989/bank-api/h2-console/
-
-```
+The application uses an in-memory H2 database (jdbc:h2:mem:testdb). The H2 web console is disabled.
 
 ## Testing the Bank APP Rest Api
 

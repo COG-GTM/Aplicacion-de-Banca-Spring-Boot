@@ -45,6 +45,7 @@ public class AccountController {
 	@ApiOperation(value = "Add a new account", notes = "Create an new account for existing customer.")
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "Success"),
 			@ApiResponse(code = 400, message = "Bad Request"),
+			@ApiResponse(code = 409, message = "Account Number already exists"),
 			@ApiResponse(code = 500, message = "Internal Server Error") })
 
 	public ResponseEntity<Object> addNewAccount(@RequestBody AccountInformation accountInformation,
@@ -57,6 +58,7 @@ public class AccountController {
 	@ApiOperation(value = "Transfer funds between accounts", notes = "Transfer funds between accounts.")
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "Success", response = Object.class),
 			@ApiResponse(code = 400, message = "Bad Request"),
+			@ApiResponse(code = 403, message = "Accounts do not belong to the customer"),
 			@ApiResponse(code = 500, message = "Internal Server Error") })
 
 	public ResponseEntity<Object> transferDetails(@RequestBody TransferDetails transferDetails,
