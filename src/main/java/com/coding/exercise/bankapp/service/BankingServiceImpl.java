@@ -157,13 +157,12 @@ public class BankingServiceImpl implements BankingService {
 
 		if(managedCustomerEntityOpt.isPresent()) {
 			Customer managedCustomerEntity = managedCustomerEntityOpt.get();
+			custAccXRefRepository.deleteAll(custAccXRefRepository.findByCustomerNumber(customerNumber));
 			customerRepository.delete(managedCustomerEntity);
 			return ResponseEntity.status(HttpStatus.OK).body("Success: Customer deleted.");
 		} else {
 			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Customer does not exist.");
 		}
-		
-		//TODO: Delete all customer entries from CustomerAccountXRef
 	}
 
 	/**
