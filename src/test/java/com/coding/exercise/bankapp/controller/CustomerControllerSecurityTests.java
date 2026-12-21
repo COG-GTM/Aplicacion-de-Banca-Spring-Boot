@@ -4,6 +4,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -46,6 +47,8 @@ class CustomerControllerSecurityTests {
 		mockMvc.perform(put("/customers/1001").contentType(MediaType.APPLICATION_JSON).content(CUSTOMER_JSON))
 				.andExpect(status().isUnauthorized());
 		mockMvc.perform(delete("/customers/1001")).andExpect(status().isUnauthorized());
+		mockMvc.perform(post("/customers/add").contentType(MediaType.APPLICATION_JSON).content(CUSTOMER_JSON))
+				.andExpect(status().isUnauthorized());
 		mockMvc.perform(get("/accounts/3000")).andExpect(status().isUnauthorized());
 	}
 
@@ -77,6 +80,12 @@ class CustomerControllerSecurityTests {
 	void customerCanReadAndUpdateOwnRecord() throws Exception {
 		mockMvc.perform(get("/customers/1001").with(OWNER_OF_1001)).andExpect(status().isOk());
 		mockMvc.perform(put("/customers/1001").with(OWNER_OF_1001).contentType(MediaType.APPLICATION_JSON)
+				.content(CUSTOMER_JSON)).andExpect(status().isOk());
+	}
+
+	@Test
+	void authenticatedCustomerCanAddCustomer() throws Exception {
+		mockMvc.perform(post("/customers/add").with(OWNER_OF_1001).contentType(MediaType.APPLICATION_JSON)
 				.content(CUSTOMER_JSON)).andExpect(status().isOk());
 	}
 
