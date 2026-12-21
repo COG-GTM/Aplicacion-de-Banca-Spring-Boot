@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,6 +27,11 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 @Tag(name = "Customer REST endpoints")
 public class CustomerController {
 
+	private static final String ADMIN = "hasRole('ADMIN')";
+
+	private static final String ADMIN_OR_OWNER = "hasRole('ADMIN') or (hasRole('CUSTOMER') and #customerNumber != null"
+			+ " and authentication.name == #customerNumber.toString())";
+
 	@Autowired
 	private BankingServiceImpl bankingService;
 
@@ -35,6 +41,7 @@ public class CustomerController {
 			@ApiResponse(responseCode = "400", description = "Bad Request"),
 			@ApiResponse(responseCode = "500", description = "Internal Server Error") })
 
+	@PreAuthorize(ADMIN)
 	public List<CustomerDetails> getAllCustomers() {
 
 		return bankingService.findAll();
@@ -58,6 +65,7 @@ public class CustomerController {
 			@ApiResponse(responseCode = "400", description = "Bad Request"),
 			@ApiResponse(responseCode = "500", description = "Internal Server Error") })
 
+	@PreAuthorize(ADMIN_OR_OWNER)
 	public CustomerDetails getCustomer(@PathVariable Long customerNumber) {
 
 		return bankingService.findByCustomerNumber(customerNumber);
@@ -69,6 +77,7 @@ public class CustomerController {
 			@ApiResponse(responseCode = "400", description = "Bad Request"),
 			@ApiResponse(responseCode = "500", description = "Internal Server Error") })
 
+	@PreAuthorize(ADMIN_OR_OWNER)
 	public ResponseEntity<Object> updateCustomer(@RequestBody CustomerDetails customerDetails,
 			@PathVariable Long customerNumber) {
 
@@ -81,6 +90,7 @@ public class CustomerController {
 			@ApiResponse(responseCode = "400", description = "Bad Request"),
 			@ApiResponse(responseCode = "500", description = "Internal Server Error") })
 
+	@PreAuthorize(ADMIN)
 	public ResponseEntity<Object> deleteCustomer(@PathVariable Long customerNumber) {
 
 		return bankingService.deleteCustomer(customerNumber);
