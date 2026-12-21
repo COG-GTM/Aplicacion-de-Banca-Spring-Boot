@@ -72,6 +72,9 @@ http://localhost:8989/bank-api/swagger-ui.html
 Make sure to use jdbc:h2:mem:testdb as your jdbc url. If you intend to you use custom database name, please
 define datasource properties in application.yml
 
+The H2 console is disabled by default. For local development only, start the app with the `local` profile
+(`--spring.profiles.active=local`) and sign in with the Spring Security user (HTTP Basic) to open it:
+
 ```
 http://localhost:8989/bank-api/h2-console/
 

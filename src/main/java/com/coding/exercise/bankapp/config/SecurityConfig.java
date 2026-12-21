@@ -6,8 +6,8 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
 
 /**
  * 
- * Spring security denied access to h2-console.
- * This configuration will resolve 403 forbidden error when accessing h2-console.
+ * The h2-console (enabled only in the "local" profile) requires authentication
+ * and may only be framed by same-origin pages.
  * 
  * @author sbathina
  *
@@ -18,9 +18,10 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     @Override
     protected void configure(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.authorizeRequests().antMatchers("/").permitAll().and()
-                .authorizeRequests().antMatchers("/h2-console/**").permitAll();
+                .authorizeRequests().antMatchers("/h2-console/**").authenticated();
 
+        httpSecurity.httpBasic();
         httpSecurity.csrf().disable();
-        httpSecurity.headers().frameOptions().disable();
+        httpSecurity.headers().frameOptions().sameOrigin();
     }
 }
