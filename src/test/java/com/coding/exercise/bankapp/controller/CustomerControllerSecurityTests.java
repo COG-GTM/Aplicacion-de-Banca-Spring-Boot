@@ -1,5 +1,8 @@
 package com.coding.exercise.bankapp.controller;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verify;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -81,12 +84,15 @@ class CustomerControllerSecurityTests {
 		mockMvc.perform(get("/customers/1001").with(OWNER_OF_1001)).andExpect(status().isOk());
 		mockMvc.perform(put("/customers/1001").with(OWNER_OF_1001).contentType(MediaType.APPLICATION_JSON)
 				.content(CUSTOMER_JSON)).andExpect(status().isOk());
+		verify(bankingService).findByCustomerNumber(1001L);
+		verify(bankingService).updateCustomer(any(), eq(1001L));
 	}
 
 	@Test
 	void authenticatedCustomerCanAddCustomer() throws Exception {
 		mockMvc.perform(post("/customers/add").with(OWNER_OF_1001).contentType(MediaType.APPLICATION_JSON)
 				.content(CUSTOMER_JSON)).andExpect(status().isOk());
+		verify(bankingService).addCustomer(any());
 	}
 
 	@Test
@@ -97,5 +103,9 @@ class CustomerControllerSecurityTests {
 		mockMvc.perform(put("/customers/1000").with(admin).contentType(MediaType.APPLICATION_JSON)
 				.content(CUSTOMER_JSON)).andExpect(status().isOk());
 		mockMvc.perform(delete("/customers/1000").with(admin)).andExpect(status().isOk());
+		verify(bankingService).findAll();
+		verify(bankingService).findByCustomerNumber(1000L);
+		verify(bankingService).updateCustomer(any(), eq(1000L));
+		verify(bankingService).deleteCustomer(1000L);
 	}
 }
