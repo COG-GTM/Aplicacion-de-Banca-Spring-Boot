@@ -1,0 +1,7 @@
+# Local development only: run with --spring.profiles.active=local
+spring:
+  h2:
+    console:
+      enabled: true
+      settings:
+        web-allow-others: false

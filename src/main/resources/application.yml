@@ -4,8 +4,8 @@ server.servlet.context-path: /bank-api
 spring.security.user.name: bankapp
 spring.security.user.password: changeit
 
-# Enabling H2 Console
+# H2 Console is off by default; enable it only with the "local" profile (application-local.yml)
 spring:
   h2:
     console:
-      enabled: true
+      enabled: false
