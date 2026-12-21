@@ -69,7 +69,7 @@ http://localhost:8989/bank-api/swagger-ui.html
 
 ## Authentication
 
-All endpoints except `/` require HTTP Basic credentials. The admin account comes from `spring.security.user.*`
+All endpoints except `/` and the H2 console (`/h2-console/**`) require HTTP Basic credentials. The admin account comes from `spring.security.user.*`
 in `application.yml` and has the `ADMIN` role. `GET /customers/all` and `DELETE /customers/{customerNumber}` are
 admin only. `GET` and `PUT /customers/{customerNumber}` are allowed for an admin or for a principal with the
 `CUSTOMER` role whose username is that customer number. Swagger UI asks for the same credentials (use "Authorize").
