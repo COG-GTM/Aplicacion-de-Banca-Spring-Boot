@@ -72,7 +72,7 @@ $ open http://localhost:8989/bank-api/h2-console/
 | server.servlet.context-path | No | /bank-api | Base path for all endpoints |
 | spring.security.user.name | No | bankapp | Basic auth username |
 | spring.security.user.password | No | changeit | Basic auth password |
-| spring.h2.console.enabled | No | false | Enable H2 console (`local` profile only) |
+| spring.h2.console.enabled | No | false | Enable H2 console (`true` in `local` profile) |
 | spring.datasource.url | No | jdbc:h2:mem:testdb | H2 database connection URL |
 
 **Configuration Files**:
